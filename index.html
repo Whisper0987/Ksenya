@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Измерение C-137 • Портал Поздравлений</title>
+    <!-- Рабочие шрифты с поддержкой кириллицы -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Невидимый фильтр для плавного слияния капель -->
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+        <defs>
+        </defs>
+    </svg>
+
+
+    <!-- Интерактивный космос с частицами -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Вспышка при прыжке через портал -->
+    <div id="portal-flash" class="portal-flash"></div>
+
+    <!-- ЭКРАН 1: Вход в портал -->
+    <div id="screen-start" class="screen active">
+        <div class="portal-stage">
+            <!-- Многослойный портал -->
+            <div class="portal-ring ring-outer"></div>
+            <div class="portal-ring ring-mid"></div>
+            <div class="portal-ring ring-inner"></div>
+
+            <div class="card">
+                <div class="badge">ИЗМЕРЕНИЕ C-137 • УРОВЕНЬ ОПАСНОСТИ: КЕК</div>
+                <h1 class="rick-title">ПОРТАЛ<br>ПОЗДРАВЛЕНИЙ</h1>
+                <p class="subtitle">Внимание: обнаружена аномальная концентрация крутости в одном человеке.</p>
+                <button id="enter-portal" class="portal-btn">
+                    <span>ПРЫГНУТЬ В ПОРТАЛ</span>
+                </button>
+
+                <!-- Фирменная стекающая слизь снизу карточки -->
+                <!-- Живая анимированная слизь + падающие капли -->
+                <!-- Каноничная стекающая слизь из-под карточки -->
+                        <!-- Художественная слизь в стиле Рика и Морти -->
+        <div class="rick-slime-box">
+          <svg class="rick-slime-svg" viewBox="0 0 460 110" preserveAspectRatio="none">
+            <!-- Основная масса жижи с чёрной обводкой -->
+            <path class="slime-body" d="M 15,0 L 445,0 C 430,0 422,12 415,28 C 409,42 396,42 390,26 C 383,10 370,10 362,38 C 354,66 336,66 328,36 C 320,8 302,8 292,22 C 282,36 268,36 258,18 C 248,2 232,2 222,44 C 212,84 190,84 180,42 C 170,6 150,6 138,24 C 126,42 112,42 102,20 C 92,2 76,2 66,34 C 56,62 38,62 30,30 C 24,10 20,0 15,0 Z" />
+            
+            <!-- Тёмно-зелёная тень по краям жижи -->
+            <path class="slime-shade" d="M 358,36 C 352,58 340,58 334,36 C 338,48 352,48 358,36 Z M 216,42 C 208,76 194,76 186,42 C 192,62 208,62 216,42 Z M 62,32 C 54,54 42,54 36,32 C 42,46 54,46 62,32 Z" />
+
+            <!-- Яркие мультяшные блики на каждой капле -->
+            <path class="slime-highlight" d="M 404,12 C 402,22 399,28 397,28 C 395,28 396,20 399,12 Z" />
+            <path class="slime-highlight" d="M 347,18 C 345,35 341,48 338,48 C 335,48 337,33 341,18 Z" />
+            <path class="slime-highlight" d="M 277,10 C 275,18 273,24 271,24 C 269,24 270,17 273,10 Z" />
+            <path class="slime-highlight" d="M 205,20 C 202,44 198,64 194,64 C 190,64 193,42 198,20 Z" />
+            <path class="slime-highlight" d="M 121,12 C 119,22 116,29 114,29 C 112,29 113,20 116,12 Z" />
+            <path class="slime-highlight" d="M 50,16 C 48,32 45,44 42,44 C 39,44 41,30 45,16 Z" />
+          </svg>
+
+          <!-- Отрывающиеся капли с бликом и чёрной обводкой -->
+          <span class="comic-drop cd-1"></span>
+          <span class="comic-drop cd-2"></span>
+          <span class="comic-drop cd-3"></span>
+        </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: Квест с паролем -->
+    <div id="screen-quest" class="screen">
+        <div class="card">
+            <div class="badge">ТЕРМИНАЛ ПОРТАЛЬНОЙ ПУШКИ</div>
+            <div class="scanner-bar">
+                <div class="scanner-beam"></div>
+                <span>СКАНИРОВАНИЕ СИГНАТУРЫ ДУШИ...</span>
+            </div>
+            <p class="dialogue">«Слушай, <em>*отрыжка*</em>, Морти, мы застряли во вселенной, где <strong>[ИМЯ]</strong>
+                празднует ДР. Чтобы стабилизировать разлом, введи код доступа — дату вашего знакомства:»</p>
+
+            <input type="text" id="password-input" placeholder="ДД.ММ.ГГГГ" autocomplete="off">
+
+            <button id="check-password" class="portal-btn">
+                <span>ОТКРЫТЬ РАЗЛОМ</span>
+            </button>
+            <p id="error-msg" class="error"></p>
+
+            <!-- Живая анимированная слизь + падающие капли -->
+            <!-- Каноничная стекающая слизь из-под карточки -->
+                    <!-- Художественная слизь в стиле Рика и Морти -->
+        <div class="rick-slime-box">
+          <svg class="rick-slime-svg" viewBox="0 0 460 110" preserveAspectRatio="none">
+            <!-- Основная масса жижи с чёрной обводкой -->
+            <path class="slime-body" d="M 15,0 L 445,0 C 430,0 422,12 415,28 C 409,42 396,42 390,26 C 383,10 370,10 362,38 C 354,66 336,66 328,36 C 320,8 302,8 292,22 C 282,36 268,36 258,18 C 248,2 232,2 222,44 C 212,84 190,84 180,42 C 170,6 150,6 138,24 C 126,42 112,42 102,20 C 92,2 76,2 66,34 C 56,62 38,62 30,30 C 24,10 20,0 15,0 Z" />
+            
+            <!-- Тёмно-зелёная тень по краям жижи -->
+            <path class="slime-shade" d="M 358,36 C 352,58 340,58 334,36 C 338,48 352,48 358,36 Z M 216,42 C 208,76 194,76 186,42 C 192,62 208,62 216,42 Z M 62,32 C 54,54 42,54 36,32 C 42,46 54,46 62,32 Z" />
+
+            <!-- Яркие мультяшные блики на каждой капле -->
+            <path class="slime-highlight" d="M 404,12 C 402,22 399,28 397,28 C 395,28 396,20 399,12 Z" />
+            <path class="slime-highlight" d="M 347,18 C 345,35 341,48 338,48 C 335,48 337,33 341,18 Z" />
+            <path class="slime-highlight" d="M 277,10 C 275,18 273,24 271,24 C 269,24 270,17 273,10 Z" />
+            <path class="slime-highlight" d="M 205,20 C 202,44 198,64 194,64 C 190,64 193,42 198,20 Z" />
+            <path class="slime-highlight" d="M 121,12 C 119,22 116,29 114,29 C 112,29 113,20 116,12 Z" />
+            <path class="slime-highlight" d="M 50,16 C 48,32 45,44 42,44 C 39,44 41,30 45,16 Z" />
+          </svg>
+
+          <!-- Отрывающиеся капли с бликом и чёрной обводкой -->
+          <span class="comic-drop cd-1"></span>
+          <span class="comic-drop cd-2"></span>
+          <span class="comic-drop cd-3"></span>
+        </div>
+
+
+
+        </div>
+    </div>
+
+    <!-- ЭКРАН 3: Поздравление -->
+    <div id="screen-congrats" class="screen">
+        <div class="card wide-card">
+            <div class="badge">ДОСТУП РАЗРЕШЁН • ВАББА-ЛАББА-ДАБ-ДАБ!</div>
+            <h1 class="rick-title">С ДНЁМ РОЖДЕНИЯ,<br>[ИМЯ]!</h1>
+
+            <div id="compatibility" class="stats-box"></div>
+
+            <div class="speech-bubble-wrapper">
+                <div id="compliment-box" class="dialogue-box"></div>
+            </div>
+
+            <button id="new-compliment" class="portal-btn">
+                <span>ЕЩЁ ОДИН КОМПЛИМЕНТ ИЗ МУЛЬТИВСЕЛЕННОЙ</span>
+            </button>
+
+            <div id="gallery" class="memory-cards"></div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 4: Полный архив воспоминаний -->
+    <div id="screen-album" class="screen">
+        <div class="card wide-card">
+            <div class="badge">МОЗГОВЫНОСЯШКИ МОРТИ • СЕКРЕТНЫЙ АРХИВ</div>
+            <h1 class="rick-title">ВСЕ КАРТЫ ПАМЯТИ</h1>
+            <p class="subtitle">Доказательства того, что наша вселенная — лучшая из бесконечности</p>
+
+            <div id="full-gallery" class="album-grid"></div>
+
+            <button id="back-to-congrats" class="portal-btn">
+                <span>← ВЕРНУТЬСЯ К ПОЗДРАВЛЕНИЮ</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
