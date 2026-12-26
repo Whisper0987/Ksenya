@@ -105,7 +105,7 @@ document.getElementById('enter-portal').addEventListener('click', (e) => {
 });
 
 // --- Экран 2: проверка пароля ---
-const SECRET_PASSWORD = '01.01.2024'; // ЗАМЕНИ НА СВОЮ ДАТУ
+const SECRET_PASSWORD = '24.08.2026'; // ЗАМЕНИ НА СВОЮ ДАТУ
 
 const passwordInput = document.getElementById('password-input');
 const errorMsg = document.getElementById('error-msg');
@@ -192,9 +192,9 @@ function generateCompatibility() {
 function generateGallery() {
     // 3 фотки для превью на экране поздравления
     const previewPhotos = [
-        'photo1.jpg',
-        'photo2.jpg',
-        'photo3.jpg'
+        'img/1.jpg',
+        'img/2.jpg',
+        'img/3.jpg'
     ];
 
     const gallery = document.getElementById('gallery');
@@ -216,14 +216,14 @@ function generateGallery() {
 function openFullAlbum() {
     // ВСЕ ФОТОГРАФИИ ДЛЯ БОЛЬШОГО АЛЬБОМА
     const allPhotos = [
-        'photo1.jpg',
-        'photo2.jpg',
-        'photo3.jpg',
-        'photo4.jpg',
-        'photo5.jpg',
-        'photo6.jpg',
-        'photo7.jpg',
-        'photo8.jpg'
+        'img/4.jpg',
+        'img/5.jpg',
+        'img/6.jpg',
+        'img/7.jpg',
+        'img/8.jpg',
+        'img/9.jpg',
+        'img/10.jpg',
+        'img/11.jpg'
     ];
 
     const fullGallery = document.getElementById('full-gallery');
